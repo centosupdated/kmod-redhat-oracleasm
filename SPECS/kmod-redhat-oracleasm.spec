@@ -3,9 +3,9 @@
 %define kmod_rpm_name		kmod-redhat-oracleasm
 %define kmod_driver_version	2.0.8
 %define kmod_driver_epoch	8
-%define kmod_rpm_release	4
-%define kmod_kernel_version	4.18.0-252.el8
-%define kmod_kernel_version_min	4.18.0-252.el8
+%define kmod_rpm_release	5
+%define kmod_kernel_version	4.18.0-254.el8
+%define kmod_kernel_version_min	4.18.0-254.el8
 %define kmod_kernel_version_dep	4.18.0
 %define kmod_kbuild_dir		drivers/block/oracleasm
 %define kmod_install_path	extra/kmod-redhat-oracleasm
@@ -213,6 +213,9 @@ install -m 644 -D source/greylist.txt $RPM_BUILD_ROOT/usr/share/doc/%{kmod_rpm_n
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Fri Nov 27 2020 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-5
+- Rebuild against kernel-4.18.0-254.el8.
+
 * Sat Nov 21 2020 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-4
 - Rebuild against kernel-4.18.0-252.el8.
 
