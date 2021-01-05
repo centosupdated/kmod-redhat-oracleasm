@@ -3,9 +3,9 @@
 %define kmod_rpm_name		kmod-redhat-oracleasm
 %define kmod_driver_version	2.0.8
 %define kmod_driver_epoch	8
-%define kmod_rpm_release	5
-%define kmod_kernel_version	4.18.0-254.el8
-%define kmod_kernel_version_min	4.18.0-254.el8
+%define kmod_rpm_release	8
+%define kmod_kernel_version	4.18.0-268.el8
+%define kmod_kernel_version_min	4.18.0-268.el8
 %define kmod_kernel_version_dep	4.18.0
 %define kmod_kbuild_dir		drivers/block/oracleasm
 %define kmod_install_path	extra/kmod-redhat-oracleasm
@@ -92,7 +92,7 @@ if [ -f "%{kver_state_file}" ]; then
 
 		# The same check as in weak-modules: we assume that the kernel present
 		# if the symvers file exists.
-		if [ -e "/boot/symvers-$k.gz" ]; then
+		if [ -e "/boot/symvers-$k.gz" ] || [ -e "$k_dir/symvers.gz" ]; then
 			/usr/bin/dracut -f "$tmp_initramfs" "$k" || exit 1
 			cmp -s "$tmp_initramfs" "$dst_initramfs"
 			if [ "$?" = 1 ]; then
@@ -213,6 +213,16 @@ install -m 644 -D source/greylist.txt $RPM_BUILD_ROOT/usr/share/doc/%{kmod_rpm_n
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Mon Jan 04 2021 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-8
+- Check for symvers.gz presence in /lib/modules/KVER in addition to boot
+  (#1912195).
+
+* Tue Dec 29 2020 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-7
+- Rebuild against kernel-4.18.0-268.el8.
+
+* Wed Dec 23 2020 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-6
+- Rebuild against kernel-4.18.0-256.el8.
+
 * Fri Nov 27 2020 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-5
 - Rebuild against kernel-4.18.0-254.el8.
 
