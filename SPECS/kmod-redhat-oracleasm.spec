@@ -3,9 +3,9 @@
 %define kmod_rpm_name		kmod-redhat-oracleasm
 %define kmod_driver_version	2.0.8
 %define kmod_driver_epoch	8
-%define kmod_rpm_release	14
-%define kmod_kernel_version	4.18.0-413.el8
-%define kmod_kernel_version_min	4.18.0-413.el8
+%define kmod_rpm_release	17
+%define kmod_kernel_version	4.18.0-444.el8
+%define kmod_kernel_version_min	4.18.0-444.el8
 %define kmod_kernel_version_dep	4.18.0
 %define kmod_kbuild_dir		drivers/block/oracleasm
 %define kmod_install_path	extra/kmod-redhat-oracleasm
@@ -67,6 +67,8 @@ Requires:	kernel >= 4.18.0-240.el8
 Conflicts:	kmod-%{kmod_name}
 Obsoletes:	%{name}-kernel_4_18_0_240
 Obsoletes:	%{name}-kernel_4_18_0_240_14_1
+Obsoletes:	%{name}-kernel_4_18_0_425_3_1
+Obsoletes:	%{name}-kernel_4_18_0_425_10_1
 
 %description
 oracleasm kernel module
@@ -217,6 +219,15 @@ install -m 644 -D source/greylist.txt $RPM_BUILD_ROOT/usr/share/doc/%{kmod_rpm_n
 rm -rf $RPM_BUILD_ROOT
 
 %changelog
+* Wed Jan 04 2023 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-17
+- Rebuild against kernel-4.18.0-444.el8 (#2148239).
+
+* Mon Dec 12 2022 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-16
+- Rebuild against kernel-4.18.0-440.el8 (#2148239).
+
+* Mon Aug 29 2022 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-15
+- Rebuild against kernel-4.18.0-423.el8 (#2117753).
+
 * Mon Jul 18 2022 Eugene Syromiatnikov <esyr@redhat.com> 2.0.8-14
 - Add Obsoletes: tag for old kernel-specific sub-packages (#1974732).
 
